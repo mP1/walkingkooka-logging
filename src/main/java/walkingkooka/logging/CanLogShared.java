@@ -56,7 +56,7 @@ abstract class CanLogShared<P extends Printer> implements CanLog {
                           final Throwable throwable) {
         Objects.requireNonNull(loggingLevel, "level");
 
-        final boolean messagePresent = false == CharSequences.isNullOrEmpty(message);
+        final boolean messagePresent = CharSequences.isNotNullOrEmpty(message);
 
         if (messagePresent || null != throwable) {
             final Printer printer = this.printer;
