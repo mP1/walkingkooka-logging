@@ -19,8 +19,10 @@ package walkingkooka.logging;
 
 import org.junit.jupiter.api.Test;
 import walkingkooka.reflect.PublicClassTesting;
+import walkingkooka.text.HasTextTesting;
 
 public final class LoggingLevelTest implements HasLoggingLevelTesting,
+    HasTextTesting,
     PublicClassTesting<LoggingLevel> {
 
     @Test
@@ -100,6 +102,24 @@ public final class LoggingLevelTest implements HasLoggingLevelTesting,
                 level
             );
         }
+    }
+
+    // HasText..........................................................................................................
+
+    @Test
+    public void testTextWhenDebug() {
+        this.textAndCheck(
+            LoggingLevel.DEBUG,
+            "DEBUG"
+        );
+    }
+
+    @Test
+    public void testTextWhenInfo() {
+        this.textAndCheck(
+            LoggingLevel.INFO,
+            "INFO"
+        );
     }
 
     // class............................................................................................................
