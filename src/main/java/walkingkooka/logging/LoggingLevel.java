@@ -17,7 +17,10 @@
 
 package walkingkooka.logging;
 
-public enum LoggingLevel implements HasLoggingLevel{
+import walkingkooka.text.HasText;
+
+public enum LoggingLevel implements HasLoggingLevel,
+    HasText {
 
     DEBUG(1),
 
@@ -47,5 +50,12 @@ public enum LoggingLevel implements HasLoggingLevel{
     @Override
     public LoggingLevel loggingLevel() {
         return this;
+    }
+
+    // HasText..........................................................................................................
+
+    @Override
+    public String text() {
+        return this.name();
     }
 }
